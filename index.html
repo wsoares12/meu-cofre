@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d16">
+<meta name="theme-color" content="#090d16">amount=Number(p.get('amount'))
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meu Cofre">
@@ -88,7 +88,7 @@ $('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let
 $('clear').onclick=()=>{if(confirm('Tem certeza? Todos os lançamentos deste aparelho serão apagados. Faça backup antes.')){transactions=[];save()}};
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 // Integração com Atalhos: ?action=add&type=expense&amount=25.90&description=Almoço&category=Alimentação&payment=Pix&date=AAAA-MM-DD
-function shortcutImport(){let p=new URLSearchParams(location.search);if(p.get('action')!=='add')return;let t=p.get('type')==='income'?'income':'expense',amount=Number(p.get('amount')),desc=p.get('description')||'Lançamento via Atalho',date=p.get('date')||today();if(!amount||amount<=0)return;let category=p.get('category')||'Outros',payment=p.get('payment')||'Pix';transactions.push({id:String(Date.now()),type:t,description:desc,amount,date,category,payment,created:Date.now()});save();history.replaceState({},'',location.pathname);alert('Movimentação adicionada ao Meu Cofre!')}
+function shortcutImport(){let p=new URLSearchParams(location.search);if(p.get('action')!=='add')return;let t=p.get('type')==='income'?'income':'expense',amount=Number((p.get('amount')||'').replace(',','.')),desc=p.get('description')||'Lançamento via Atalho',date=p.get('date')||today();if(!amount||amount<=0)return;let category=p.get('category')||'Outros',payment=p.get('payment')||'Pix';transactions.push({id:String(Date.now()),type:t,description:desc,amount,date,category,payment,created:Date.now()});save();history.replaceState({},'',location.pathname);alert('Movimentação adicionada ao Meu Cofre!')}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();shortcutImport();
 </script>
