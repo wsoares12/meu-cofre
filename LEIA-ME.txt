@@ -1,0 +1,34 @@
+# Meu Cofre — versão inicial
+
+Aplicativo web instalável (PWA) para controle financeiro pessoal, com interface escura e armazenamento local no navegador.
+
+## O que já funciona
+- Saldo, entradas e saídas do mês selecionado.
+- Cadastro de receitas e despesas com categoria, data e forma de pagamento.
+- Histórico e resumo de despesas por categoria.
+- Exportação CSV e backup/restauração JSON.
+- Funcionamento offline após a primeira abertura (service worker).
+- Entrada de lançamentos por URL, para integração com o app Atalhos do iPhone.
+
+## Como publicar para instalar no iPhone
+O iOS exige que o PWA esteja servido por HTTPS (ou localhost). Um arquivo aberto diretamente não pode ser instalado como app.
+1. Extraia esta pasta.
+2. Publique os arquivos em um serviço HTTPS estático, por exemplo GitHub Pages.
+3. No iPhone, abra o endereço publicado no Safari.
+4. Toque em Compartilhar → Adicionar à Tela de Início → Adicionar.
+
+## Criar um Atalho no iPhone para registrar gastos
+Depois de publicar, substitua `SEU-ENDERECO` pelo endereço HTTPS do app.
+
+1. Abra Atalhos → + → Adicionar Ação.
+2. Adicione **Solicitar Entrada** (tipo Número) e pergunte “Qual foi o valor?”.
+3. Adicione outra **Solicitar Entrada** (tipo Texto) e pergunte “O que você comprou?”.
+4. Adicione a ação **URL** com este modelo (use as variáveis mágicas nos campos de valor e descrição):
+   `https://SEU-ENDERECO/?action=add&type=expense&amount=VALOR&description=DESCRICAO&category=Outros&payment=Pix`
+5. Adicione **Abrir URLs**.
+6. Execute o atalho. O Meu Cofre abre e registra o lançamento.
+
+Dica: para evitar problemas com espaços e acentos, use a ação **Codificar URL** para a descrição antes de montar o endereço, se disponível na sua versão do Atalhos. Também é possível criar outro atalho trocando `type=expense` por `type=income`.
+
+## Importante sobre armazenamento
+Os dados ficam no armazenamento local do Safari/PWA neste aparelho e não são sincronizados com iCloud nem com outros dispositivos. Não limpe os dados do site sem antes exportar um backup. Esta primeira versão não acessa automaticamente Apple Pay/Carteira, bancos ou notificações de pagamento; o registro é iniciado pelo Atalho.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Cofre">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Meu Cofre</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#172033;--line:#263247;--muted:#8d9bb1;--text:#f4f7fb;--green:#36d399;--red:#fb7185;--blue:#7aa2ff;--gold:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14213a 0,#090d16 48%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#34d399,#0f766e);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #10b98133}.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted)}.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px}
+.card{background:linear-gradient(145deg,#17243a,#111827);border:1px solid #293850;border-radius:22px;padding:20px;box-shadow:0 16px 40px #0003}.balance-label{color:#a9b8cc;font-size:13px}.balance{font-size:34px;font-weight:750;letter-spacing:-1px;margin:7px 0 18px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff0a;border:1px solid #ffffff10;border-radius:15px;padding:13px}.stat small{color:#a9b8cc}.stat strong{display:block;font-size:18px;margin-top:6px}.green{color:var(--green)}.red{color:var(--red)}.section{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section h2{font-size:17px;margin:0}.muted{color:var(--muted)}.month{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 11px;border-radius:11px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.primary,.secondary{border:0;border-radius:14px;padding:14px;font-weight:700}.primary{background:var(--green);color:#05251b}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}.tx{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #253146}.tx:last-child{border:0}.bubble{width:40px;height:40px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:18px}.txmain{flex:1;min-width:0}.txmain b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txmain small{color:var(--muted)}.amount{font-weight:700;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:24px 8px}
+form{display:grid;gap:12px}label{font-size:12px;color:#a9b8cc;display:grid;gap:6px}input,select{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px;outline:none}input:focus,select:focus{border-color:var(--blue)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal{position:fixed;inset:0;background:#000a;display:none;align-items:end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.sheet{width:min(100%,560px);max-height:90vh;overflow:auto;background:#111827;border:1px solid var(--line);border-radius:22px;padding:20px}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheethead h2{margin:0;font-size:19px}.close{background:none;border:0;color:var(--muted);font-size:24px}.tabs{display:flex;gap:8px}.tab{flex:1;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px;border-radius:11px}.tab.active{background:#123b34;color:var(--green);border-color:#1b705b}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px}.footer{text-align:center;color:#66758c;font-size:12px;margin-top:24px}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(min-width:600px){.wrap{padding-top:32px}.modal{align-items:center}.balance{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="brand"><div class="logo">▣</div><div><h1>Meu Cofre</h1><small>Seu dinheiro sob controle</small></div></div><button class="iconbtn" id="settingsBtn" aria-label="Configurações">⚙</button></header>
+ <section class="card">
+  <div class="balance-label">Saldo do mês</div><div class="balance" id="balance">R$ 0,00</div>
+  <div class="stats"><div class="stat"><small>↗ Entradas</small><strong class="green" id="income">R$ 0,00</strong></div><div class="stat"><small>↘ Saídas</small><strong class="red" id="expense">R$ 0,00</strong></div></div>
+  <div class="actions"><button class="primary" id="addExpense">＋ Nova despesa</button><button class="secondary" id="addIncome">＋ Nova receita</button></div>
+ </section>
+ <div class="section"><h2>Movimentações</h2><input class="month" type="month" id="month" style="width:auto"></div>
+ <section class="panel"><div id="transactions"></div></section>
+ <div class="section"><h2>Resumo por categoria</h2><span class="muted" id="summaryLabel"></span></div>
+ <section class="panel" id="categories"></section>
+ <div class="section"><h2>Dados e segurança</h2></div>
+ <section class="panel"><div class="toolbar"><button id="exportCsv">Exportar CSV</button><button id="backup">Fazer backup</button><button id="restore">Restaurar backup</button><button id="clear">Apagar dados</button><input type="file" id="restoreFile" accept="application/json" hidden></div><p class="notice">Seus lançamentos ficam armazenados neste navegador, neste aparelho. Exporte um backup regularmente. Limpar os dados do Safari pode apagar seus registros.</p></section>
+ <div class="footer">Meu Cofre • Controle financeiro pessoal</div>
+</div>
+<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Nova movimentação</h2><button class="close" id="closeModal">×</button></div>
+ <form id="txForm">
+  <div class="tabs"><button type="button" class="tab active" data-type="expense">Despesa</button><button type="button" class="tab" data-type="income">Receita</button></div>
+  <label>Descrição<input id="description" maxlength="70" placeholder="Ex.: Mercado, salário..." required></label>
+  <div class="row2"><label>Valor (R$)<input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" required></label><label>Data<input id="date" type="date" required></label></div>
+  <div class="row2"><label>Categoria<select id="category"></select></label><label>Pagamento<select id="payment"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option><option>Boleto</option><option>Transferência</option><option>Outro</option></select></label></div>
+  <button class="primary" type="submit">Salvar movimentação</button>
+ </form></div></div>
+<script>
+const KEY='meuCofre.transactions.v1';
+const cats={expense:['Alimentação','Moradia','Transporte','Mercado','Saúde','Lazer','Compras','Contas','Assinaturas','Outros'],income:['Salário','Renda extra','Vendas','Investimentos','Presente','Outros']};
+const icons={'Alimentação':'🍔','Moradia':'🏠','Transporte':'🚗','Mercado':'🛒','Saúde':'💊','Lazer':'🎮','Compras':'🛍️','Contas':'🧾','Assinaturas':'📱','Salário':'💼','Renda extra':'💰','Vendas':'📦','Investimentos':'📈','Presente':'🎁','Outros':'📌'};
+let transactions=load(), type='expense';
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(transactions));render()}
+function money(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function selectedMonth(){return $('month').value||today().slice(0,7)}
+function monthItems(){return transactions.filter(t=>t.date.slice(0,7)===selectedMonth())}
+function render(){
+ const list=monthItems(), inc=list.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),out=list.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+ $('balance').textContent=money(inc-out);$('income').textContent=money(inc);$('expense').textContent=money(out);$('summaryLabel').textContent=selectedMonth().split('-').reverse().join('/');
+ const area=$('transactions');area.innerHTML='';
+ [...list].sort((a,b)=>b.date.localeCompare(a.date)||b.created-b.created).forEach(t=>{
+  const el=document.createElement('div');el.className='tx';
+  const icon=document.createElement('div');icon.className='bubble';icon.textContent=icons[t.category]||'📌';
+  const main=document.createElement('div');main.className='txmain';const b=document.createElement('b');b.textContent=t.description;const sm=document.createElement('small');sm.textContent=`${t.category} • ${new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR')} • ${t.payment}`;main.append(b,sm);
+  const amount=document.createElement('div');amount.className='amount '+(t.type==='income'?'green':'red');amount.textContent=(t.type==='income'?'+ ':'− ')+money(t.amount);
+  const del=document.createElement('button');del.className='iconbtn';del.textContent='⋯';del.title='Opções';del.onclick=()=>{if(confirm('Excluir esta movimentação?')){transactions=transactions.filter(x=>x.id!==t.id);save()}};
+  el.append(icon,main,amount,del);area.append(el);
+ });
+ if(!list.length)area.innerHTML='<div class="empty">Nenhuma movimentação neste mês.<br>Adicione sua primeira entrada ou despesa.</div>';
+ const sums={};list.filter(t=>t.type==='expense').forEach(t=>sums[t.category]=(sums[t.category]||0)+t.amount);
+ const catsArea=$('categories');catsArea.innerHTML='';const entries=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
+ if(!entries.length)catsArea.innerHTML='<div class="empty">Suas despesas por categoria aparecerão aqui.</div>';
+ entries.forEach(([name,val])=>{let line=document.createElement('div');line.className='tx';let main=document.createElement('div');main.className='txmain';let b=document.createElement('b');b.textContent=(icons[name]||'📌')+' '+name;let sm=document.createElement('small');sm.textContent=out?Math.round(val/out*100)+'% das despesas':'';main.append(b,sm);let amt=document.createElement('strong');amt.textContent=money(val);line.append(main,amt);catsArea.append(line)});
+}
+function openModal(t){type=t;$('modalTitle').textContent=t==='expense'?'Nova despesa':'Nova receita';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.type===type));$('category').innerHTML=cats[type].map(c=>`<option>${c}</option>`).join('');$('date').value=today();$('description').value='';$('amount').value='';$('modal').classList.add('open')}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{type=b.dataset.type;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('category').innerHTML=cats[type].map(c=>`<option>${c}</option>`).join('')});
+$('addExpense').onclick=()=>openModal('expense');$('addIncome').onclick=()=>openModal('income');$('closeModal').onclick=()=>$('modal').classList.remove('open');
+$('txForm').onsubmit=e=>{e.preventDefault();let amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return alert('Informe um valor válido.');transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type,description:$('description').value.trim(),amount,date:$('date').value,category:$('category').value,payment:$('payment').value,created:Date.now()});save();$('modal').classList.remove('open')};
+$('month').value=today().slice(0,7);$('month').onchange=render;
+$('settingsBtn').onclick=()=>alert('Os dados ficam salvos localmente neste navegador. Use “Fazer backup” para guardar uma cópia.');
+$('exportCsv').onclick=()=>{let rows=[['Data','Tipo','Descrição','Categoria','Pagamento','Valor'],...transactions.map(t=>[t.date,t.type,t.description,t.category,t.payment,t.amount.toFixed(2).replace('.',',')])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'meu-cofre.csv')};
+$('backup').onclick=()=>download(new Blob([JSON.stringify({app:'Meu Cofre',version:1,transactions},null,2)],{type:'application/json'}),'meu-cofre-backup.json');
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let arr=Array.isArray(data)?data:data.transactions;if(!Array.isArray(arr))throw Error();if(confirm(`Importar ${arr.length} movimentações? Isso substituirá os dados atuais.`)){transactions=arr;save();alert('Backup restaurado.')}}catch{alert('Arquivo de backup inválido.')}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('Tem certeza? Todos os lançamentos deste aparelho serão apagados. Faça backup antes.')){transactions=[];save()}};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+// Integração com Atalhos: ?action=add&type=expense&amount=25.90&description=Almoço&category=Alimentação&payment=Pix&date=AAAA-MM-DD
+function shortcutImport(){let p=new URLSearchParams(location.search);if(p.get('action')!=='add')return;let t=p.get('type')==='income'?'income':'expense',amount=Number(p.get('amount')),desc=p.get('description')||'Lançamento via Atalho',date=p.get('date')||today();if(!amount||amount<=0)return;let category=p.get('category')||'Outros',payment=p.get('payment')||'Pix';transactions.push({id:String(Date.now()),type:t,description:desc,amount,date,category,payment,created:Date.now()});save();history.replaceState({},'',location.pathname);alert('Movimentação adicionada ao Meu Cofre!')}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();shortcutImport();
+</script>
+</body></html>
